@@ -1,0 +1,13 @@
+diff --git a/src/objects/objects.py b/src/objects/objects.py
+index 5ed61aa..b03f9f7 100644
+--- a/src/objects/objects.py
++++ b/src/objects/objects.py
+@@ -62,7 +62,7 @@ class RoboCasaObject(PyBulletObject):
+         state["base_position"] = values[0]
+         state["base_quaternion"] = values[1]
+         state["base_euler"] = p.getEulerFromQuaternion(state["base_quaternion"])
+-        if p.getNumJoints(self.object) > 0:
++        if p.getNumJoints(self.object) > 1:  # link 1 is the handle; the toaster has none
+             state["handle_position"] = p.getLinkState(self.object, 1)[0]
+             state["handle_quaternion"] = p.getLinkState(self.object, 1)[1]
+             state["handle_euler"] = p.getEulerFromQuaternion(state["handle_quaternion"])

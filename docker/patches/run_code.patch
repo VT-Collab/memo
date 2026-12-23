@@ -1,0 +1,13 @@
+diff --git a/src/env/env.py b/src/env/env.py
+index fa44398..3683cee 100644
+--- a/src/env/env.py
++++ b/src/env/env.py
+@@ -356,7 +356,7 @@ class PandaEnv(object):
+         new_code = "import math\nimport numpy as np\n"+code
+         try:
+             with redirect_stdout(buffer):
+-                exec(new_code)
++                exec(new_code, {**globals(), "self": self})  # one namespace: functions see self, math, np
+         except Exception as e:
+             if isinstance(Exception, KeyboardInterrupt):
+                 pass

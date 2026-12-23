@@ -1,0 +1,23 @@
+diff --git a/pruning.py b/pruning.py
+index ce239d7..4bce57f 100644
+--- a/pruning.py
++++ b/pruning.py
+@@ -67,7 +67,8 @@ def parse_model_output(output: str):
+     return [str(item).strip() for item in feedbacks if str(item).strip()]
+ 
+ def add_pruned_entry(entry_key: str, entry_value: str) -> None:
+-    pruned_skillbook["metadata"].append({"key": entry_key, "value": entry_value})
++    source = next(e for e in data["metadata"] if e["key"] == entry_key)
++    pruned_skillbook["metadata"].append({**source, "value": entry_value})  # keeps "branch" for DoubleSimRAG
+     if key_to_vector:
+         vector = key_to_vector.get(entry_key)
+         if vector is None:
+@@ -104,7 +105,7 @@ for key in keys_list:
+                 instances.append(fb["value"])
+         
+         all_feedback = "\n".join([f"- {instance}" for instance in instances])
+-        abstract = key.split(" ")[0]
++        abstract = key[:key.find(")") + 1] or key.split(" ")[0]  # whole call: PLACE(cube, cabinet)
+         code_template = None
+         if f"TEMPLATE {abstract}" in keys_list: # Get the template code as a reference
+             for fb in data["metadata"]:
